@@ -1,0 +1,17 @@
+services:
+  fake-smtp-server:
+    image: axllent/mailpit:latest
+    container_name: fake-smtp-server
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+    networks:
+      identity-net:
+        ipv4_address: 10.5.0.10
+networks:
+  identity-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+          gateway: 10.5.0.1

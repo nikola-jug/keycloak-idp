@@ -1,5 +1,6 @@
 include:
   - docker-compose-database.yaml
+  - docker-compose-smtp-server.yaml
 services:
   oidc-identity-provider:
     depends_on:
@@ -21,8 +22,6 @@ services:
       KC_DB_USERNAME: oidc-identity-provider
       KC_DB_PASSWORD: oidc-identity-provider
       KC_HOSTNAME: oidc-identity-provider
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
       KC_LOG_LEVEL: info
       KC_HTTP_ENABLED: true
       KC_HTTP_PORT: 8081
