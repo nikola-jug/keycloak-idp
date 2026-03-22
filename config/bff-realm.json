@@ -46,15 +46,15 @@
       "authorizationServicesEnabled": false,
       "fullScopeAllowed": true,
       "redirectUris": [
-        "https://localhost:8080/*",
-        "https://spring-boot-web-bff:8080/*"
+        "https://localhost/*",
+        "https://angular-ui-web/*"
       ],
       "webOrigins": [
         "https://localhost"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "https://localhost:8080/*##https://spring-boot-web-bff:8080/*##https://localhost/*##https://angular-ui-web/*"
+        "post.logout.redirect.uris": "https://localhost/*##https://angular-ui-web/*"
       },
       "defaultClientScopes": [
         "basic",
