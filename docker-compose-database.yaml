@@ -15,12 +15,13 @@ services:
     volumes:
       - oidc-identity-provider-db-volume:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready" ]
+      test: [ "CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}" ]
       interval: 10s
       timeout: 5s
       retries: 5
 networks:
   identity-net:
+    name: identity-net
     driver: bridge
     ipam:
       config:

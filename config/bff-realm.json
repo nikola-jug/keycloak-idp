@@ -33,12 +33,12 @@
   },
   "clients": [
     {
-      "clientId": "spring-boot-bff",
-      "name": "Spring Boot BFF",
-      "description": "Confidential OAuth2 client for the Backend-for-Frontend gateway",
+      "clientId": "spring-boot-web-bff",
+      "name": "Spring Boot Web BFF",
+      "description": "Confidential OAuth2 client for the web Backend-for-Frontend gateway",
       "enabled": true,
       "publicClient": false,
-      "secret": "spring-boot-bff-client-secret",
+      "secret": "spring-boot-web-bff-client-secret",
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
@@ -46,15 +46,51 @@
       "authorizationServicesEnabled": false,
       "fullScopeAllowed": true,
       "redirectUris": [
-        "http://localhost:8080/*"
+        "http://localhost:8080/*",
+        "http://spring-boot-web-bff:8080/*"
       ],
       "webOrigins": [
-        "http://localhost:4200",
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8080/* http://spring-boot-web-bff:8080/*"
+      },
+      "defaultClientScopes": [
+        "openid",
+        "profile",
+        "email",
+        "roles"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access"
+      ]
+    },
+    {
+      "clientId": "spring-boot-mobile-bff",
+      "name": "Spring Boot Mobile BFF",
+      "description": "Confidential OAuth2 client for the mobile Backend-for-Frontend gateway",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "spring-boot-mobile-bff-client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:8082/*",
+        "http://spring-boot-mobile-bff:8082/*"
+      ],
+      "webOrigins": [
         "http://localhost:8100"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:8080/*"
+        "post.logout.redirect.uris": "myapp://*"
       },
       "defaultClientScopes": [
         "openid",
