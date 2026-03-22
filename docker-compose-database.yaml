@@ -1,0 +1,30 @@
+services:
+  oidc-identity-provider-db:
+    image: postgres:16
+    container_name: oidc-identity-provider-db
+    ports:
+      - '5432:5432'
+    environment:
+      - POSTGRES_PASSWORD=oidc-identity-provider
+      - POSTGRES_USER=oidc-identity-provider
+      - POSTGRES_DB=oidc-identity-provider-db
+      - POSTGRES_HOST=oidc-identity-provider-db
+    networks:
+      identity-net:
+        ipv4_address: 10.5.0.8
+    volumes:
+      - oidc-identity-provider-db-volume:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  identity-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+          gateway: 10.5.0.1
+volumes:
+  oidc-identity-provider-db-volume: { }

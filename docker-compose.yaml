@@ -1,0 +1,48 @@
+include:
+  - docker-compose-database.yaml
+services:
+  oidc-identity-provider:
+    depends_on:
+      oidc-identity-provider-db:
+        condition: service_healthy
+      fake-smtp-server:
+        condition: service_started
+    build: .
+    container_name: oidc-identity-provider
+    ports:
+      - '8081:8081'
+      - '9001:9000'
+    links:
+      - oidc-identity-provider-db
+      - fake-smtp-server
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://oidc-identity-provider-db:5432/oidc-identity-provider-db
+      KC_DB_USERNAME: oidc-identity-provider
+      KC_DB_PASSWORD: oidc-identity-provider
+      KC_HOSTNAME: oidc-identity-provider
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_LOG_LEVEL: info
+      KC_HTTP_ENABLED: true
+      KC_HTTP_PORT: 8081
+      KC_HOSTNAME_STRICT_HTTPS: false
+    networks:
+      identity-net:
+        ipv4_address: 10.5.0.6
+    healthcheck:
+      test: [ "CMD", "curl", "-fk", "https://oidc-identity-provider:9000/health/ready" ]
+      interval: 15s
+      timeout: 2s
+      retries: 5
+    command:
+      - start
+      - --optimized
+      - --import-realm
+networks:
+  identity-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+          gateway: 10.5.0.1
